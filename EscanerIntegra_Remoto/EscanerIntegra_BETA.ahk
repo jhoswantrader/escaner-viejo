@@ -654,12 +654,36 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
     )
     Sleep(5000)
 
-    ; 5. Escribir código de pantalla
-    HacerClicControl(
-        "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad12",
-        245,
-        22
-    )
+    ; 5. Completar los dos códigos en la ventana Enlace etiquetas digitales
+    ventanaEtiquetas := "Integra - Enlace etiquetas digitales ahk_exe Suite.exe"
+
+    if !WinWait(ventanaEtiquetas, , 10)
+        throw Error("No se abrió la ventana Enlace etiquetas digitales.")
+
+    WinActivate(ventanaEtiquetas)
+
+    if !WinWaitActive(ventanaEtiquetas, , 5)
+        throw Error("No se pudo activar Enlace etiquetas digitales.")
+
+    ; 5.1. Escribir código del producto en el primer campo
+    campoCodigoProducto := "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad11"
+
+    if !ControlExist(campoCodigoProducto, ventanaEtiquetas)
+        throw Error("No se encontró el campo del código del producto en Enlace etiquetas digitales.")
+
+    ControlFocus(campoCodigoProducto, ventanaEtiquetas)
+    Send("^a")
+    Send("{Backspace}")
+    SendText(CodProd)
+    Sleep(PAUSA_STANDARD)
+
+    ; 5.2. Escribir código de pantalla en el segundo campo
+    campoCodigoPantalla := "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad12"
+
+    if !ControlExist(campoCodigoPantalla, ventanaEtiquetas)
+        throw Error("No se encontró el campo del código de pantalla en Enlace etiquetas digitales.")
+
+    ControlFocus(campoCodigoPantalla, ventanaEtiquetas)
     Send("^a")
     Send("{Backspace}")
     SendText(CodPantalla)
