@@ -13,8 +13,9 @@ ESTADO = CARPETA / "estado.txt"
 REGISTRO_LOTES = CARPETA / "lotes_aceptados.json"
 
 HOST = "0.0.0.0"
-PUERTO = 8765
+PUERTO = 8766
 TOKEN = "30568608"
+IP_CONFIGURADA = "172.16.14.141"
 
 CARPETA.mkdir(parents=True, exist_ok=True)
 
@@ -121,6 +122,7 @@ class Handler(BaseHTTPRequestHandler):
                 producto = str(item.get("producto", "")).strip()
                 pantalla = str(item.get("pantalla", "")).strip()
                 core = item.get("core", False)
+                display = item.get("display", False)
 
                 if not producto or not pantalla:
                     self._json(400, {
@@ -140,8 +142,14 @@ class Handler(BaseHTTPRequestHandler):
                     })
                     return
 
+                if not isinstance(display, bool):
+                    self._json(400, {
+                        "error": f"Fila {i}: DISPLAY debe ser verdadero o falso"
+                    })
+                    return
+
                 filas.append(
-                    f"{producto}\t{pantalla}\t{1 if core else 0}"
+                    f"{producto}\t{pantalla}\t{1 if core else 0}\t{1 if display else 0}"
                 )
 
             with bloqueo:
@@ -196,7 +204,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     servidor = ThreadingHTTPServer((HOST, PUERTO), Handler)
     print(f"Escáner Integra escuchando en http://{HOST}:{PUERTO}")
-    print(f"IP para los teléfonos: http://172.16.12.131:{PUERTO}")
+    print(f"IP para los teléfonos: http://{IP_CONFIGURADA}:{PUERTO}")
     print("Mantén esta ventana abierta. Ctrl+C para detener.")
 
     try:
