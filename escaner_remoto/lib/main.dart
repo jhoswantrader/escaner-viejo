@@ -18,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 
 
-const String servidor = 'http://172.16.12.131:8765';
+const String servidor = 'http://172.16.14.141:8766';
 
 const String tokenRemoto = '30568608';
 
@@ -1115,7 +1115,7 @@ class _EscanerPageState extends State<EscanerPage> {
 
               child: Text(
 
-                'PC: 172.16.12.131:8765\nEstado: $estado',
+                'PC: 172.16.14.141:8766\nEstado: $estado',
 
               ),
 
