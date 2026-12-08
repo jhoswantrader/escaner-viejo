@@ -17,6 +17,8 @@ SetTitleMatchMode(2)
 ; ==========================================
 PAUSA_STANDARD := 1300
 PAUSA_CORTA := 1200
+IP_SERVIDOR_MOVIL := "172.16.14.141"
+PUERTO_SERVIDOR_MOVIL := 8766
 UltimoCampoTipo := "producto"
 UltimoCampoIndice := 1
 global RutaSuite := "C:\Program Files (x86)\Informatica Unix\Integra - Software de gestion empresarial\Suite.exe"
@@ -60,6 +62,7 @@ MiGui := Gui("+AlwaysOnTop +ToolWindow", "Escáner Integra - 10 productos")
 MiGui.SetFont("s9", "Segoe UI")
 MiGui.AddText("xm w650", "Escanea PRODUCTO y luego PANTALLA.")
 MiGui.AddText("xm y+3 w650", "El cursor avanzará automáticamente. CORE y DISPLAY se configuran por fila.")
+MiGui.AddText("xm y+3 w650", "Servidor de la app móvil: http://" IP_SERVIDOR_MOVIL ":" PUERTO_SERVIDOR_MOVIL)
 MiGui.AddText("xm y+12 w25", "#")
 MiGui.AddText("x+5 w190", "Código del producto")
 MiGui.AddText("x+8 w190", "Código pantalla digital")
