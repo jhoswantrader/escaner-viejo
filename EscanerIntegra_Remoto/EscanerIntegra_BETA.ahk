@@ -462,13 +462,14 @@ ProcesarTodos(*) {
     procesados := 0
     for item in productos {
         try {
-            ProcesarUnProducto(
+            resultado := ProcesarUnProducto(
                 item.producto,
                 item.pantalla,
                 item.core,
                 item.display
             )
-            procesados += 1
+            if (resultado != false)
+                procesados += 1
             GuardarAutomaticamente()
         } catch as err {
             try {
@@ -641,6 +642,10 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
     Click(607, 119, 2)
     Sleep(PAUSA_STANDARD)
 
+    ; 3.1. Validar que el artículo encontrado sea correcto.
+    if !ValidarNombreArticulo()
+        return false
+
     ; 4. Abrir enlace de etiquetas
     HacerClicControl(
         "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad155",
@@ -714,15 +719,11 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
         break
     }
 
-    ; 7. Si fallaron todas las combinaciones, informar
+    ; 7. Si fallaron todas las combinaciones, salir del artículo
+    ; y marcar este producto como no procesado para continuar el lote.
     if (formatosProbados.Length = formatos.Length) {
-        throw Error(
-            "Fallaron todas las combinaciones de formato."
-            "`nFormatos probados: "
-            FormatearLista(formatosProbados)
-            "`nProducto: " CodProd
-            "`nPantalla: " CodPantalla
-        )
+        SalirDelArticuloTrasError()
+        return false
     }
 
     ; 8. Salir del enlace de etiquetas después del intento
@@ -1060,9 +1061,19 @@ RevisarLoteRemoto() {
                 "Procesando " completados "/" total
                 . " - Producto " item.producto
             )
-            ProcesarUnProducto(item.producto, item.pantalla, item.core, item.display)
-            completados += 1
-            ActualizarEstadoRemoto("Procesando " completados "/" total)
+            resultado := ProcesarUnProducto(item.producto, item.pantalla, item.core, item.display)
+
+            if (resultado = false) {
+                ; Código de artículo incorrecto o fallaron todos los formatos.
+                ; Continuar con el siguiente producto sin contabilizarlo.
+                ActualizarEstadoRemoto(
+                    "Producto no procesado; continuando "
+                    completados "/" total
+                )
+            } else {
+                completados += 1
+                ActualizarEstadoRemoto("Procesando " completados "/" total)
+            }
         }
         GuardarRegistroLoteRemoto(lote)
         if FileExist(ArchivoLoteProcesando)
@@ -1379,6 +1390,103 @@ VentanaAsignacionDisponible() {
     }
 }
 
+
+
+; ============================================================
+; VALIDAR CÓDIGO/NOMBRE DEL ARTÍCULO
+; ============================================================
+ValidarNombreArticulo() {
+    global PAUSA_CORTA, PAUSA_STANDARD
+
+    ventanaArticulo :=
+        "Integra - Infomación de Artículo ahk_exe Suite.exe"
+
+    claseValidacion :=
+        "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad12"
+
+    if !WinExist(ventanaArticulo)
+        throw Error("No se encontró Información de Artículo.")
+
+    WinActivate(ventanaArticulo)
+
+    if !WinWaitActive(ventanaArticulo, , 3)
+        throw Error("No se pudo activar Información de Artículo.")
+
+    Sleep(PAUSA_CORTA)
+
+    ; Leer el contenido del campo correcto.
+    valorArticulo := Trim(
+        ControlGetText(claseValidacion, ventanaArticulo)
+    )
+
+    ; Si contiene exactamente 0, el artículo es incorrecto.
+    if (valorArticulo = "0") {
+
+        ; Salir de Información de Artículo.
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1110",
+            49,
+            744
+        )
+
+        Sleep(PAUSA_STANDARD)
+
+        ; Limpiar la búsqueda.
+        HacerClicControl(
+            "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad11",
+            315,
+            43
+        )
+
+        Send("^a")
+        Send("{Backspace}")
+
+        Sleep(PAUSA_CORTA)
+
+        return false
+    }
+
+    return true
+}
+
+
+; ============================================================
+; SALIR DEL ARTÍCULO CUANDO FALLAN TODOS LOS FORMATOS
+; ============================================================
+SalirDelArticuloTrasError() {
+    global PAUSA_CORTA
+
+    CoordMode("Mouse", "Client")
+
+    ; 1. Salir del enlace de etiquetas digitales.
+    if WinExist("Integra - Enlace etiquetas digitales ahk_exe Suite.exe") {
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad11",
+            53,
+            128
+        )
+    } else {
+        Click(793, 587)
+    }
+
+    Sleep(PAUSA_CORTA)
+
+    ; 2. Salir de información del artículo.
+    if WinExist("Integra - Infomación de Artículo ahk_exe Suite.exe") {
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1110",
+            49,
+            744
+        )
+    } else {
+        Click(498, 886)
+    }
+
+    Sleep(PAUSA_CORTA)
+
+    ; 3. Confirmar que regresó a la búsqueda.
+    return VentanaBusquedaProductoDisponible()
+}
 
 
 ; ==========================================
