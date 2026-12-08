@@ -652,7 +652,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
         178,
         662
     )
-    Sleep(PAUSA_STANDARD)
+    Sleep(5000)
 
     ; 5. Escribir código de pantalla
     HacerClicControl(
