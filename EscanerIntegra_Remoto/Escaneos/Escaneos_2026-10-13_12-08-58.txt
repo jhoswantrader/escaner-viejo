@@ -1,0 +1,12 @@
+﻿# Escaner Integra - Datos guardados
+# Producto [TAB] Pantalla [TAB] CORE [TAB] DISPLAY
+7595695000969	7EB3F72DE1D4	1	0
+		0	0
+		0	0
+		0	0
+		0	0
+		0	0
+		0	0
+		0	0
+		0	0
+		0	0

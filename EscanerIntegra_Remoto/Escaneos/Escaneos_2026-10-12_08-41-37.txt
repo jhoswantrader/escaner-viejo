@@ -1,0 +1,12 @@
+﻿# Escaner Integra - Datos guardados
+# Producto [TAB] Pantalla [TAB] CORE
+		0
+		0
+		0
+		0
+		0
+		0
+		0
+		0
+		0
+		0
