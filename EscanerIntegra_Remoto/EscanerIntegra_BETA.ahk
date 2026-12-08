@@ -15,8 +15,8 @@ SetTitleMatchMode(2)
 ; ==========================================
 ; CONFIGURACION
 ; ==========================================
-PAUSA_STANDARD := 1300
-PAUSA_CORTA := 1200
+PAUSA_STANDARD := 1600
+PAUSA_CORTA := 1500
 IP_SERVIDOR_MOVIL := "172.16.14.141"
 PUERTO_SERVIDOR_MOVIL := 8766
 UltimoCampoTipo := "producto"
@@ -648,7 +648,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
 
     ; 4. Abrir enlace de etiquetas
     HacerClicControl(
-        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad155",
+        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad172",
         178,
         662
     )
@@ -656,7 +656,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
 
     ; 5. Escribir código de pantalla
     HacerClicControl(
-        "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad11",
+        "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad12",
         245,
         22
     )
@@ -736,7 +736,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
 
     ; 9. Salir de información del artículo
     HacerClicControl(
-        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1104",
+        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
         49,
         744
     )
@@ -897,7 +897,7 @@ RecuperarSuiteAlInicio() {
     )
     Sleep(350)
     ClickControlByClassAndText(
-        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1104",
+        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
         "ESC - SALIR"
     )
     Sleep(500)
@@ -912,7 +912,7 @@ RecuperarSuiteAlInicio() {
             break
         Sleep(400)
         if !ClickControlByClassAndText(
-            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1104",
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
             "ESC - SALIR"
         )
             Sleep(250)
@@ -1424,7 +1424,7 @@ ValidarNombreArticulo() {
 
         ; Salir de Información de Artículo.
         HacerClicControl(
-            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1110",
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
             49,
             744
         )
@@ -1474,7 +1474,7 @@ SalirDelArticuloTrasError() {
     ; 2. Salir de información del artículo.
     if WinExist("Integra - Infomación de Artículo ahk_exe Suite.exe") {
         HacerClicControl(
-            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1110",
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
             49,
             744
         )
