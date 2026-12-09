@@ -6,7 +6,7 @@ $Carpeta = "C:\EscanerIntegra_Remoto"
 $ScriptAhk = Join-Path $Carpeta "EscanerIntegra_BETA.ahk"
 $ServidorPy = Join-Path $Carpeta "servidor.py"
 $IniciadorServidor = Join-Path $Carpeta "Iniciar_Servidor.ps1"
-$UrlEstado = "http://127.0.0.1:8765/estado"
+$UrlEstado = "http://127.0.0.1:8766/estado"
 
 function Test-Servidor {
     try {
