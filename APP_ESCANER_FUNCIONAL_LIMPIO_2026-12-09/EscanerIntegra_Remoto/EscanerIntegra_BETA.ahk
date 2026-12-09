@@ -17,7 +17,7 @@ SetTitleMatchMode(2)
 ; ==========================================
 PAUSA_STANDARD := 1600
 PAUSA_CORTA := 1500
-IP_SERVIDOR_MOVIL := "172.16.14.141"
+IP_SERVIDOR_MOVIL := "172.16.14.153"
 PUERTO_SERVIDOR_MOVIL := 8766
 UltimoCampoTipo := "producto"
 UltimoCampoIndice := 1
