@@ -1,0 +1,184 @@
+DemoCombinaciones(ModoCore := false, ModoDisplay := false) {
+    global PAUSA_STANDARD, PAUSA_CORTA
+
+    producto := "7591141220103"
+    pantalla := "7EB48ABDE1D0"
+
+
+    ; Seleccionar el orden de prueba según el modo.
+    ; Pasa ModoCore y ModoDisplay a DemoCombinaciones
+    ; si quieres que el orden dependa de las casillas.
+
+    if (ModoCore && ModoDisplay) {
+        formatos := [
+            "2_2_core_Display",
+            "2_2",
+            "2_2_core",
+            "2_2_Display"
+        ]
+    } else if ModoCore {
+        formatos := [
+            "2_2_core",
+            "2_2",
+            "2_2_core_Display",
+            "2_2_Display"
+        ]
+    } else if ModoDisplay {
+        formatos := [
+            "2_2_Display",
+            "2_2",
+            "2_2_core_Display",
+            "2_2_core"
+        ]
+    } else {
+        formatos := [
+            "2_2",
+            "2_2_core",
+            "2_2_Display",
+            "2_2_core_Display"
+        ]
+    }
+
+
+    if !WinExist("ahk_exe Suite.exe") {
+        MsgBox("No se encuentra Suite.exe.")
+        return
+    }
+
+    CoordMode("Mouse", "Client")
+
+    ; Probar todas las combinaciones sin detenerse
+    ; aunque una no muestre ningún mensaje de error.
+    for indice, formato in formatos {
+
+        ToolTip(
+            "DEMOSTRACIÓN DE ASIGNACIÓN`n"
+            "Producto: " producto "`n"
+            "Pantalla: " pantalla "`n"
+            "Intento " indice " de " formatos.Length "`n"
+            "Formato: " formato
+        )
+
+        ; Activar Suite
+        WinActivate("ahk_exe Suite.exe")
+
+        if !WinWaitActive("ahk_exe Suite.exe", , 5) {
+            ToolTip()
+            MsgBox("No se pudo activar Suite.exe.")
+            return
+        }
+
+        ; Buscar nuevamente el producto en cada intento
+        HacerClicControl(
+            "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad11",
+            339, 45
+        )
+        Send("^a")
+        Send("{Backspace}")
+        SendText(producto)
+        Send("{Enter}")
+        Sleep(PAUSA_STANDARD)
+
+        ; Abrir el artículo
+        Click(607, 119, 2)
+        Sleep(PAUSA_STANDARD)
+
+        ; Abrir enlace de etiquetas
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad155",
+            178, 662
+        )
+        Sleep(PAUSA_STANDARD)
+
+        ; Escribir código de pantalla
+        HacerClicControl(
+            "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad11",
+            245, 22
+        )
+        Send("^a")
+        Send("{Backspace}")
+        SendText(pantalla)
+        Sleep(PAUSA_STANDARD)
+
+        ; Escribir la combinación actual
+        HacerClicControl(
+            "WindowsForms10.EDIT.app.0.2f5a4f0_r7_ad12",
+            273, 69
+        )
+        Send("^a")
+        Send("{Backspace}")
+        SendText(formato)
+        Sleep(PAUSA_CORTA)
+
+        ; Intentar asignar
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad12",
+            373, 138
+        )
+
+        ; Vigilar errores, pero continuar siempre
+        errorEncontrado := false
+        inicio := A_TickCount
+
+        while (A_TickCount - inicio < PAUSA_STANDARD) {
+            if DetectarYCerrarPopupError() {
+                errorEncontrado := true
+                break
+            }
+            Sleep(100)
+        }
+
+        if !errorEncontrado {
+            if DetectarYCerrarPopupError()
+                errorEncontrado := true
+        }
+
+        if errorEncontrado {
+            ToolTip(
+                "ERROR DETECTADO Y CERRADO`n"
+                "Formato: " formato "`n"
+                "Continuando con la siguiente combinación..."
+            )
+        } else {
+            ToolTip(
+                "INTENTO COMPLETADO SIN ERROR DETECTADO`n"
+                "Formato: " formato "`n"
+                "Continuando con la siguiente combinación..."
+            )
+        }
+
+        Sleep(1000)
+
+        ; Salir del enlace de etiquetas antes de buscar
+        ; nuevamente el producto en el siguiente intento.
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad11",
+            53, 128
+        )
+        Sleep(PAUSA_CORTA)
+
+        ; Salir de la ficha del artículo
+        HacerClicControl(
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1104",
+            49, 744
+        )
+        Sleep(PAUSA_STANDARD)
+    }
+
+    ToolTip()
+
+    MsgBox(
+        "DEMOSTRACIÓN TERMINADA"
+        "`n`nProducto: " producto
+        "`nPantalla: " pantalla
+        "`n`nSe intentaron las cuatro combinaciones."
+    )
+}
+
+; ==========================================
+; INICIAR DEMOSTRACIÓN CON F8
+; ==========================================
+F8::DemoCombinaciones(true, true)
+F7::DemoCombinaciones(true, false)
+F6::DemoCombinaciones(false, true)
+F5::DemoCombinaciones(false, false)
