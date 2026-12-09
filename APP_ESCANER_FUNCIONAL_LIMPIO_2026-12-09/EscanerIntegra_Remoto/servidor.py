@@ -15,7 +15,7 @@ REGISTRO_LOTES = CARPETA / "lotes_aceptados.json"
 HOST = "0.0.0.0"
 PUERTO = 8766
 TOKEN = "30568608"
-IP_CONFIGURADA = "172.16.14.141"
+IP_CONFIGURADA = "172.16.14.153"
 
 CARPETA.mkdir(parents=True, exist_ok=True)
 
