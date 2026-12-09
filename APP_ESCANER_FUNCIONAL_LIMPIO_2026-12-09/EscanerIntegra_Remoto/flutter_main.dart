@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-const String servidor = 'http://172.16.12.131:8765';
-const String tokenRemoto = 'Integra-17216-12-131-Remoto-2026-9b7d3a!';
+const String servidor = 'http://172.16.14.153:8766';
+const String tokenRemoto = '30568608';
 
 void main() {
   runApp(const EscanerIntegraApp());
@@ -172,6 +172,7 @@ class _EscanerPageState extends State<EscanerPage> {
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
               'X-Token': tokenRemoto,
+              'X-Lote-ID': DateTime.now().microsecondsSinceEpoch.toString(),
             },
             body: jsonEncode({'productos': productos}),
           )
@@ -248,7 +249,7 @@ class _EscanerPageState extends State<EscanerPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
-              child: Text('PC: 172.16.12.131:8765\nEstado: $estado'),
+              child: Text('PC: 172.16.14.153:8766\nEstado: $estado'),
             ),
             Expanded(
               child: ListView.builder(
