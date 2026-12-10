@@ -14,18 +14,18 @@ DemoCombinaciones(ModoCore := false, ModoDisplay := false) {
             "2_2_core_Display",
             "2_2",
             "2_2_core",
-            "2_2_Display"
+            "2_2_UND2"
         ]
     } else if ModoCore {
         formatos := [
             "2_2_core",
             "2_2",
             "2_2_core_Display",
-            "2_2_Display"
+            "2_2_UND2"
         ]
     } else if ModoDisplay {
         formatos := [
-            "2_2_Display",
+            "2_2_UND2",
             "2_2",
             "2_2_core_Display",
             "2_2_core"
@@ -34,7 +34,7 @@ DemoCombinaciones(ModoCore := false, ModoDisplay := false) {
         formatos := [
             "2_2",
             "2_2_core",
-            "2_2_Display",
+            "2_2_UND2",
             "2_2_core_Display"
         ]
     }
