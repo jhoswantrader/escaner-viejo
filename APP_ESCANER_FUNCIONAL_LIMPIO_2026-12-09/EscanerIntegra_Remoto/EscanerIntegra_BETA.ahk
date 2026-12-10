@@ -589,7 +589,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
         formatos := [
             "2_2_core_Display",
             "2_2_core",
-            "2_2_Display",
+            "2_2_UND2",
             "2_2"
         ]
     } else if ModoCore {
@@ -597,11 +597,11 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
             "2_2_core",
             "2_2",
             "2_2_core_Display",
-            "2_2_Display"
+            "2_2_UND2"
         ]
     } else if ModoDisplay {
         formatos := [
-            "2_2_Display",
+            "2_2_UND2",
             "2_2",
             "2_2_core_Display",
             "2_2_core"
@@ -610,7 +610,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
         formatos := [
             "2_2",
             "2_2_core",
-            "2_2_Display",
+            "2_2_UND2",
             "2_2_core_Display"
         ]
     }
