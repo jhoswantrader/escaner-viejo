@@ -43,7 +43,7 @@ jobs:
               if permission not in text:
                   text = text.replace("<application", f'    <uses-permission android:name="{permission}" />\\n    <application', 1)
           if "android:usesCleartextTraffic=" not in text:
-              text = re.sub(r"<application\\b", '<application android:usesCleartextTraffic="true"', text, count=1)
+              text = re.sub(r"<application\b", '<application android:usesCleartextTraffic="true"', text, count=1)
           manifest.write_text(text, encoding="utf-8")
           PY
           cat android/app/src/main/AndroidManifest.xml
