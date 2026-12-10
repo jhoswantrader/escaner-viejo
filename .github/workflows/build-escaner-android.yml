@@ -1,0 +1,61 @@
+name: Build Escaner Integra Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'APP_ESCANER_FUNCIONAL_LIMPIO_2026-12-09/EscanerIntegra_Remoto/flutter_main.dart'
+      - 'APP_ESCANER_FUNCIONAL_LIMPIO_2026-12-09/EscanerIntegra_Remoto/AndroidManifest_instrucciones.md'
+      - '.github/workflows/build-escaner-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Create Android Flutter project
+        run: flutter create --project-name escaner_integra --platforms android "$RUNNER_TEMP/escaner_integra"
+
+      - name: Install app source and dependencies
+        working-directory: ${{ runner.temp }}/escaner_integra
+        run: |
+          cp "${{ github.workspace }}/APP_ESCANER_FUNCIONAL_LIMPIO_2026-12-09/EscanerIntegra_Remoto/flutter_main.dart" lib/main.dart
+          flutter pub add http mobile_scanner
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text(encoding="utf-8")
+          if "android.permission.INTERNET" not in text:
+              text = text.replace("<manifest", '<manifest\n    xmlns:android="http://schemas.android.com/apk/res/android"', 1) if 'xmlns:android=' not in text else text
+              text = text.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <application', 1)
+          if "android:usesCleartextTraffic=" not in text:
+              text = re.sub(r"<application\\b", '<application android:usesCleartextTraffic="true"', text, count=1)
+          manifest.write_text(text, encoding="utf-8")
+          PY
+          cat android/app/src/main/AndroidManifest.xml
+
+      - name: Build release APK
+        working-directory: ${{ runner.temp }}/escaner_integra
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: escaner-integra-android-apk
+          path: ${{ runner.temp }}/escaner_integra/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
