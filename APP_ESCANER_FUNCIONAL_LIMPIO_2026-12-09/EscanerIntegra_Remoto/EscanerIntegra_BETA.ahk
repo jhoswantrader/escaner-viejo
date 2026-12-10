@@ -750,7 +750,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
 
     ; 9. Salir de información del artículo
     HacerClicControl(
-        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
+        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1122",
         49,
         744
     )
@@ -911,7 +911,7 @@ RecuperarSuiteAlInicio() {
     )
     Sleep(350)
     ClickControlByClassAndText(
-        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
+        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1122",
         "ESC - SALIR"
     )
     Sleep(500)
@@ -926,7 +926,7 @@ RecuperarSuiteAlInicio() {
             break
         Sleep(400)
         if !ClickControlByClassAndText(
-            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1122",
             "ESC - SALIR"
         )
             Sleep(250)
@@ -1438,7 +1438,7 @@ ValidarNombreArticulo() {
 
         ; Salir de Información de Artículo.
         HacerClicControl(
-            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1122",
             49,
             744
         )
@@ -1488,7 +1488,7 @@ SalirDelArticuloTrasError() {
     ; 2. Salir de información del artículo.
     if WinExist("Integra - Infomación de Artículo ahk_exe Suite.exe") {
         HacerClicControl(
-            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1121",
+            "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad1122",
             49,
             744
         )
