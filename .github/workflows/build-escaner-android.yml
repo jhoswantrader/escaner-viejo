@@ -39,9 +39,9 @@ jobs:
 
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           text = manifest.read_text(encoding="utf-8")
-          if "android.permission.INTERNET" not in text:
-              text = text.replace("<manifest", '<manifest\n    xmlns:android="http://schemas.android.com/apk/res/android"', 1) if 'xmlns:android=' not in text else text
-              text = text.replace("<application", '    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <application', 1)
+          for permission in ("android.permission.INTERNET", "android.permission.CAMERA"):
+              if permission not in text:
+                  text = text.replace("<application", f'    <uses-permission android:name="{permission}" />\\n    <application', 1)
           if "android:usesCleartextTraffic=" not in text:
               text = re.sub(r"<application\\b", '<application android:usesCleartextTraffic="true"', text, count=1)
           manifest.write_text(text, encoding="utf-8")
