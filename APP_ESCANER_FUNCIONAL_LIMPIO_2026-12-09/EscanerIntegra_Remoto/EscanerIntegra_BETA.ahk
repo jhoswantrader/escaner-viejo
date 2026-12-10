@@ -648,7 +648,7 @@ ProcesarUnProducto(CodProd, CodPantalla, ModoCore, ModoDisplay := false) {
 
     ; 4. Abrir enlace de etiquetas
     HacerClicControl(
-        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad172",
+        "WindowsForms10.Window.b.app.0.2f5a4f0_r7_ad173",
         178,
         662
     )
